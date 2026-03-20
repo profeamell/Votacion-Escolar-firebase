@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.email == "famell@inselpa.edu.co" ||
+        request.auth.token.email == "javieramell@gmail.com" ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'
+      );
+    }
+
+    // ===============================================================
+    // Config rules
+    // ===============================================================
+    match /config/{configId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ===============================================================
+    // Candidates rules
+    // ===============================================================
+    match /candidates/{candidateId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ===============================================================
+    // Votes rules
+    // ===============================================================
+    match /votes/{voteId} {
+      allow read: if isAuthenticated(); // Allow reading for results
+      allow create: if isAuthenticated(); // Allow logged-in stations to vote
+      allow update, delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Users rules
+    // ===============================================================
+    match /users/{userId} {
+      allow read: if true; // Allow reading users for login check
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}

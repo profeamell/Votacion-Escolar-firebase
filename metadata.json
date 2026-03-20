@@ -1,0 +1,5 @@
+{
+  "name": "Votación Escolar firebase",
+  "description": "Plataforma profesional para elecciones escolares con resultados en tiempo real y reportes PDF.",
+  "requestFramePermissions": []
+}

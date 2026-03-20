@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Candidate": {
+      "title": "Candidate",
+      "description": "A candidate for the school government elections.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the candidate" },
+        "number": { "type": "number", "description": "Candidate's ballot number" },
+        "photo": { "type": "string", "description": "URL to the candidate's photo" },
+        "role": { "type": "string", "enum": ["PERSONERO", "CONTRALOR"], "description": "The role they are running for" }
+      },
+      "required": ["name", "number", "photo", "role"]
+    },
+    "Vote": {
+      "title": "Vote",
+      "description": "A single vote cast by a user.",
+      "type": "object",
+      "properties": {
+        "candidate_id": { "type": "string", "description": "ID of the candidate (null for blank vote)" },
+        "role": { "type": "string", "enum": ["PERSONERO", "CONTRALOR"], "description": "The role being voted for" },
+        "station_id": { "type": "string", "description": "ID of the voting station (user who cast it)" },
+        "station_name": { "type": "string", "description": "Name of the voting station" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the vote was cast" }
+      },
+      "required": ["role", "station_id", "station_name", "timestamp"]
+    },
+    "Config": {
+      "title": "Config",
+      "description": "Global application configuration.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Election title" },
+        "is_enabled": { "type": "boolean", "description": "Whether voting is currently enabled" }
+      },
+      "required": ["title", "is_enabled"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile and role.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "User's login name" },
+        "name": { "type": "string", "description": "User's display name" },
+        "role": { "type": "string", "enum": ["ADMIN", "MESA"], "description": "User's role" }
+      },
+      "required": ["username", "name", "role"]
+    }
+  },
+  "firestore": {
+    "/candidates": { "schema": "Candidate", "description": "Collection of election candidates" },
+    "/votes": { "schema": "Vote", "description": "Collection of all cast votes" },
+    "/config": { "schema": "Config", "description": "Global settings for the election" },
+    "/users": { "schema": "User", "description": "User profiles and roles" }
+  }
+}
