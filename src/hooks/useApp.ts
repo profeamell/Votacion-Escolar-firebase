@@ -11,7 +11,6 @@ import {
   serverTimestamp, 
   doc, 
   setDoc,
-  deleteDoc,
   orderBy,
   limit,
   DocumentSnapshot,
@@ -102,7 +101,7 @@ export function useApp() {
         setConfig(docSnap.data() as Config);
       } else {
         // Initialize config if it doesn't exist
-        const initialConfig: Config = { title: 'Gobierno Escolar', is_enabled: true };
+        const initialConfig: Config = { title: 'Votación Escolar', is_enabled: true };
         // We don't write to DB here to avoid permission errors for non-admins.
         // Admins can update the config later from the dashboard.
         setConfig(initialConfig);
@@ -197,16 +196,6 @@ export function useApp() {
       }
 
       const { password: _, ...userWithoutPassword } = userData;
-      
-      // Create session to link anonymous auth with user role
-      if (auth.currentUser) {
-        await setDoc(doc(db, 'sessions', auth.currentUser.uid), {
-          userId: userData.id,
-          password: password,
-          role: userData.role
-        });
-      }
-
       setUser(userWithoutPassword);
       localStorage.setItem('user', JSON.stringify(userWithoutPassword));
     } catch (error) {
@@ -254,14 +243,7 @@ export function useApp() {
     }
   };
 
-  const logout = async () => {
-    if (auth.currentUser) {
-      try {
-        await deleteDoc(doc(db, 'sessions', auth.currentUser.uid));
-      } catch (e) {
-        console.error("Error deleting session:", e);
-      }
-    }
+  const logout = () => {
     setUser(null);
     localStorage.removeItem('user');
   };
