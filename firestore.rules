@@ -10,10 +10,23 @@ service cloud.firestore {
 
     function isAdmin() {
       return isAuthenticated() && (
-        request.auth.token.email == "famell@inselpa.edu.co" ||
-        request.auth.token.email == "javieramell@gmail.com" ||
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'
+        (request.auth.token.email == "famell@inselpa.edu.co") ||
+        (request.auth.token.email == "javieramell@gmail.com") ||
+        (exists(/databases/$(database)/documents/sessions/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/sessions/$(request.auth.uid)).data.role == 'ADMIN')
       );
+    }
+
+    // ===============================================================
+    // Sessions rules (Links anonymous auth to users collection)
+    // ===============================================================
+    match /sessions/{uid} {
+      allow read: if request.auth.uid == uid;
+      allow create, update: if request.auth.uid == uid &&
+                   exists(/databases/$(database)/documents/users/$(request.resource.data.userId)) &&
+                   get(/databases/$(database)/documents/users/$(request.resource.data.userId)).data.password == request.resource.data.password &&
+                   get(/databases/$(database)/documents/users/$(request.resource.data.userId)).data.role == request.resource.data.role;
+      allow delete: if request.auth.uid == uid;
     }
 
     // ===============================================================
