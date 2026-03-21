@@ -45,7 +45,7 @@ export function Login({ onLogin, onGoogleLogin }: LoginProps) {
           <div className="w-20 h-20 bg-indigo-600 rounded-3xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-200">
             <Shield className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight">VOTACIÓN ESCOLAR</h1>
+          <h1 className="text-3xl font-black text-slate-900 tracking-tight">GOBIERNO ESCOLAR</h1>
           <p className="text-slate-500 font-medium mt-2">Sistema de Votación Digital</p>
         </div>
 

@@ -327,7 +327,7 @@ export function AdminDashboard({
           <div className="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-100">
             <Shield className="w-6 h-6" />
           </div>
-          <h1 className="font-black text-xl tracking-tight">VOTACIÓN ESCOLAR</h1>
+          <h1 className="font-black text-xl tracking-tight">GOBIERNO ESCOLAR</h1>
         </div>
 
         <nav className="flex-1 space-y-2">
